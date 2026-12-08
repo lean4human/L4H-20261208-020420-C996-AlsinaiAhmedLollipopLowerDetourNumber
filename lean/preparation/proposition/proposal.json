@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(L(m,n)\\) consist of the clique \\(K_m\\) and the path \\(a,p_1,\\ldots,p_n\\) of \\(n\\) edges, sharing exactly the attachment vertex \\(a\\).",
+      "id": "family",
+      "lean_fragment": "abbrev LollipopVertex (d n : ℕ) := Fin (d + n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For vertices \\(u,v\\), the detour distance \\(D(u,v)\\) is the number of edges of a longest simple \\(u,v\\)-path, with \\(D(u,u)=0\\).",
+      "id": "native-distance",
+      "lean_fragment": "sSup {k | ∃ p : (lollipopGraph d n).Walk x y, p.IsPath ∧ p.length = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Such a set is maximal if no detour different-distance set properly contains it.",
+      "id": "ddd-and-maximality",
+      "lean_fragment": "Maximal lollipopIsDDD S ∧ S.card = r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2 & m=3,\\\\",
+      "id": "triangle-clique",
+      "lean_fragment": "if d = 2 then 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n+1 & m\\ge4,\\ n<m-1,\\\\",
+      "id": "short-tail",
+      "lean_fragment": "else if n < d then n + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "m-1 & m\\ge4,\\ n=m-1,\\\\",
+      "id": "equal-tail",
+      "lean_fragment": "else if n = d then d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3 & m\\ge4,\\ n>m-1.",
+      "id": "long-tail",
+      "lean_fragment": "else 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Thus each branch asserts both the existence of a maximal set of the stated size and a lower bound on the size of every maximal set.",
+      "id": "least-order",
+      "lean_fragment": "IsLeast (lollipopMaximalOrders d n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d7787141dea70c96b6f498994118f9a8c0938634",
+  "reading": {
+    "en": {
+      "contribution": "The explicit four-case formula determines the least maximal order for every clique size and positive tail length in Theorem 2.8, with both an attaining set and a universal lower bound.",
+      "credit": "Ammar Alsinai and Hanan Ahmed posed the question in Problem 4.3 of arXiv:2611.26653v1, established the upper value in Theorem 2.8, and settled L(3,1) in Example 1.2. The cited TrureTuring declaration at the pinned commit gives the complete lower formula.",
+      "motivation": "The lower number measures the smallest size of an inclusion-maximal detour different-distance set in this graph family.",
+      "statement": "Let \\(L(m,n)\\) consist of the clique \\(K_m\\) and the path \\(a,p_1,\\ldots,p_n\\) of \\(n\\) edges, sharing exactly the attachment vertex \\(a\\). For vertices \\(u,v\\), the detour distance \\(D(u,v)\\) is the number of edges of a longest simple \\(u,v\\)-path, with \\(D(u,u)=0\\). A nonempty proper vertex set \\(S\\) is a detour different-distance set if \\(D(w,u)\\ne D(w,v)\\) for every \\(w\\notin S\\) and all distinct \\(u,v\\in S\\). Such a set is maximal if no detour different-distance set properly contains it. The lower number \\(\\mathrm{dd}_D\\) is the minimum size of an inclusion-maximal such set.\n\nDetermine \\(\\mathrm{dd}_D(L(m,n))\\) for all \\(m\\ge3\\) and \\(n\\ge1\\). The proposed exact value is\n\\[\n\\mathrm{dd}_D(L(m,n))=\n\\begin{cases}\n2 & m=3,\\\\\nn+1 & m\\ge4,\\ n<m-1,\\\\\nm-1 & m\\ge4,\\ n=m-1,\\\\\n3 & m\\ge4,\\ n>m-1.\n\\end{cases}\n\\]\nThus each branch asserts both the existence of a maximal set of the stated size and a lower bound on the size of every maximal set.",
+      "title": "Alsinai–Ahmed Problem 4.3 on the lower detour different-distance number of lollipop graphs"
+    },
+    "zh": {
+      "contribution": "四段公式覆盖定理 2.8 的全部团阶及正尾长，逐一断言达到该值的极大集存在及所有极大集的基数下界。",
+      "credit": "Ammar Alsinai 与 Hanan Ahmed 在 arXiv:2611.26653v1 问题 4.3 提出本子问，定理 2.8 给出上数，例 1.2 给出 L(3,1) 的下数。固定提交中的 TrureTuring 声明证明完整下数公式。",
+      "motivation": "下迂回异距数衡量棒棒糖图中按包含关系极大的迂回异距集最少需要多少顶点。",
+      "statement": "棒棒糖图 \\(L(m,n)\\) 由团 \\(K_m\\) 和含 \\(n\\) 条边的路径 \\(a,p_1,\\ldots,p_n\\) 构成，二者只共用附着点 \\(a\\)。顶点 \\(u,v\\) 的迂回距离 \\(D(u,v)\\) 是连接它们的最长简单路径的边数，并令 \\(D(u,u)=0\\)。若非空真顶点子集 \\(S\\) 满足对任意 \\(w\\notin S\\) 以及 \\(S\\) 中任意不同的 \\(u,v\\) 都有 \\(D(w,u)\\ne D(w,v)\\)，则称 \\(S\\) 为迂回异距集。若没有迂回异距集真包含 \\(S\\)，则称 \\(S\\) 按包含关系极大。下迂回异距数 \\(\\mathrm{dd}_D\\) 是此类极大集的最小基数。\n\n对所有 \\(m\\ge3\\)、\\(n\\ge1\\)，求 \\(\\mathrm{dd}_D(L(m,n))\\)。形式化的精确公式为\n\\[\n\\mathrm{dd}_D(L(m,n))=\n\\begin{cases}\n2 & m=3,\\\\\nn+1 & m\\ge4,\\ n<m-1,\\\\\nm-1 & m\\ge4,\\ n=m-1,\\\\\n3 & m\\ge4,\\ n>m-1.\n\\end{cases}\n\\]\n每个分支都断言存在一个达到给定基数的极大集，且任一极大集的基数至少为该值。",
+      "title": "Alsinai–Ahmed 问题 4.3：棒棒糖图的下迂回异距数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-020420-C996-AlsinaiAhmedLollipopLowerDetourNumber",
+  "review_scope": {
+    "boundary_cases": "m=3 has value 2 for every n≥1. For m≥4, n=d−1, d and d+1 have values d, d and 3. The n=1 case is included for every m. Example 1.2 is L(3,1).",
+    "correspondence": {
+      "conclusion": "IsLeast of all inclusion-maximal DDD cardinalities at the displayed four-case value expresses the complete lower number, both attainment and lower bound.",
+      "correspondence": "The native graph, distance, DDD predicate and maximal-order set are definitionally equal to the fixed upstream definitions. The upstream lowerFormula unfolds to exactly the stated four cases, and the adapter applies the full IsLeast theorem.",
+      "definitions": "Fin(d+n+1) and native SimpleGraph adjacency implement the clique and pendant path. Walk.IsPath length supremum gives detour distance; the predicate and Maximal encode precisely Definition 1.1.",
+      "hypotheses": "d=m−1≥2, n≥1. The tail path has n edges and n+1 vertices including the attachment; total order m+n.",
+      "reviewer": "site-review-y-RYYk9G07TJC19Wld_9uc7H9KDqVS_hykHClHrXnhw",
+      "scope": "The lollipop lower-number subquestion of Problem 4.3, including m=3 and every n≥1. The other graph families are separate questions.",
+      "source_statement": "Problem 4.3, p. 13, asks for dd_D of lollipops. Theorem 2.8, p. 6, defines their family; Definition 1.1 and the following paragraph define nonempty proper DDD sets and inclusion-maximality."
+    },
+    "dependencies": "Target is independent Mathlib-native Lean. The adapter imports the pinned TrureTuring module and proves the target by definitional reduction. Local re-elaboration with matching read-only Mathlib cache succeeded; axiom audit shows only Classical.choice, propext, Quot.sound.",
+    "domains": "Natural d,n with 2≤d and 1≤n correspond bijectively to paper m=d+1≥3 and n≥1. Every graph vertex is a Fin label and every vertex subset is represented by a Finset.",
+    "nonvacuity": "The pendant path is maximal and supplies order n+1. The mixed-set interval or prime constructions give the proposed attaining order in each branch.",
+    "preparer": "site-publication-d7787141dea70c96b6f498994118f9a8c0938634",
+    "reviewer": "site-review-y-RYYk9G07TJC19Wld_9uc7H9KDqVS_hykHClHrXnhw",
+    "source_sha256": "9827e4d42bc575dd8e15e7b04f9a912acc9ddcbf6c111aa13b4cafb6b0c3ff5d",
+    "target_digest": "de7925ee1986ecd065bc6c31a65176229dbb4c7a55a2797ea17068982e27a5c4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ammar Alsinai",
+      "Hanan Ahmed"
+    ],
+    "locator": "arXiv:2611.26653v1, §4, p. 13, Problem 4.3 (lower number of lollipops). See Definition 1.1 and Theorem 2.8 for the invariant and the family.",
+    "path": "README.md",
+    "prior_credit": "Alsinai and Ahmed prove the upper value n+1 in Theorem 2.8. Their Example 1.2 gives the lower value 2 for L(3,1). The linked TrureTuring theorem gives the four-branch lower formula and proves both attainment and the lower bound.",
+    "revision": "d7787141dea70c96b6f498994118f9a8c0938634",
+    "sha256": "9827e4d42bc575dd8e15e7b04f9a912acc9ddcbf6c111aa13b4cafb6b0c3ff5d"
+  },
+  "source_digest": "9827e4d42bc575dd8e15e7b04f9a912acc9ddcbf6c111aa13b4cafb6b0c3ff5d",
+  "sources": {
+    "README.md": {
+      "sha256": "9827e4d42bc575dd8e15e7b04f9a912acc9ddcbf6c111aa13b4cafb6b0c3ff5d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The clique occupies labels 0 through d, and the tail occupies d through d + n. -/\nabbrev LollipopVertex (d n : ℕ) := Fin (d + n + 1)\n\n/-- Attach the n-edge path at the clique vertex with label d. -/\ndef lollipopGraph (d n : ℕ) : SimpleGraph (LollipopVertex d n) where\n  Adj x y :=\n    x ≠ y ∧ ((x.val ≤ d ∧ y.val ≤ d) ∨\n      (d ≤ x.val ∧ d ≤ y.val ∧ (x.val + 1 = y.val ∨ y.val + 1 = x.val)))\n  symm.symm := by\n    rintro x y ⟨hne, hc | ht⟩\n    · exact ⟨hne.symm, Or.inl ⟨hc.2, hc.1⟩⟩\n    · exact ⟨hne.symm, Or.inr ⟨ht.2.1, ht.1, ht.2.2.symm⟩⟩\n  loopless.irrefl := by\n    intro x h\n    exact h.1 rfl\n\n/-- The supremum of native simple-walk edge lengths between two vertices. -/\nnoncomputable def lollipopDetourDistance {d n : ℕ} (x y : LollipopVertex d n) : ℕ :=\n  sSup {k | ∃ p : (lollipopGraph d n).Walk x y, p.IsPath ∧ p.length = k}\n\n/-- Every outside vertex sees distinct detour distances to the members. -/\ndef lollipopIsDDD {d n : ℕ} (S : Finset (LollipopVertex d n)) : Prop :=\n  S.Nonempty ∧ S ≠ Finset.univ ∧\n    ∀ w ∉ S, ∀ x ∈ S, ∀ y ∈ S, x ≠ y →\n      lollipopDetourDistance w x ≠ lollipopDetourDistance w y\n\n/-- The orders of sets that are maximal by inclusion among detour different-distance sets. -/\ndef lollipopMaximalOrders (d n : ℕ) : Set ℕ :=\n  {r | ∃ S : Finset (LollipopVertex d n), Maximal lollipopIsDDD S ∧ S.card = r}\n\n/-- Alsinai and Ahmed, Problem 4.3, for the lower number of lollipops with clique order d + 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d n : ℕ), 2 ≤ d → 1 ≤ n →\n    IsLeast (lollipopMaximalOrders d n)\n      (if d = 2 then 2 else if n < d then n + 1 else if n = d then d else 3)\n",
+    "state": "preparing",
+    "target_digest": "de7925ee1986ecd065bc6c31a65176229dbb4c7a55a2797ea17068982e27a5c4"
+  },
+  "target_id": "proposition"
+}
