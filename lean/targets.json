@@ -24,6 +24,30 @@
           "value": "下数刻画这族图中按包含关系极大的迂回异距集最少需要多少顶点。结合上数，可以确定所有极大集等大的参数范围。"
         }
       },
+      "review": {
+        "boundary_cases": "m=3 has value 2 for every n≥1. For m≥4, n=d−1, d and d+1 have values d, d and 3. The n=1 case is included for every m. Example 1.2 is L(3,1).",
+        "correspondence": {
+          "conclusion": "IsLeast of all inclusion-maximal DDD cardinalities at the displayed four-case value expresses the complete lower number, both attainment and lower bound.",
+          "correspondence": "The native graph, distance, DDD predicate and maximal-order set are definitionally equal to the fixed upstream definitions. The upstream lowerFormula unfolds to exactly the stated four cases, and the adapter applies the full IsLeast theorem.",
+          "definitions": "Fin(d+n+1) and native SimpleGraph adjacency implement the clique and pendant path. Walk.IsPath length supremum gives detour distance; the predicate and Maximal encode precisely Definition 1.1.",
+          "hypotheses": "d=m−1≥2, n≥1. The tail path has n edges and n+1 vertices including the attachment; total order m+n.",
+          "reviewer": "site-review-y-RYYk9G07TJC19Wld_9uc7H9KDqVS_hykHClHrXnhw",
+          "scope": "The lollipop lower-number subquestion of Problem 4.3, including m=3 and every n≥1. The other graph families are separate questions.",
+          "source_statement": "Problem 4.3, p. 13, asks for dd_D of lollipops. Theorem 2.8, p. 6, defines their family; Definition 1.1 and the following paragraph define nonempty proper DDD sets and inclusion-maximality."
+        },
+        "dependencies": "Target is independent Mathlib-native Lean. The adapter imports the pinned TrureTuring module and proves the target by definitional reduction. Local re-elaboration with matching read-only Mathlib cache succeeded; axiom audit shows only Classical.choice, propext, Quot.sound.",
+        "domains": "Natural d,n with 2≤d and 1≤n correspond bijectively to paper m=d+1≥3 and n≥1. Every graph vertex is a Fin label and every vertex subset is represented by a Finset.",
+        "evidence": {
+          "audit_sha256": "2ea8c2c57435192caf3f5046830c9db591352af36951f79e5a52d46018478125",
+          "owner_pull_request": 1,
+          "proposal_sha256": "88cbdec192ffd0ec99c7e61027608fbd3843092346c20f6b6178e9a6d7c2e192"
+        },
+        "nonvacuity": "The pendant path is maximal and supplies order n+1. The mixed-set interval or prime constructions give the proposed attaining order in each branch.",
+        "preparer": "site-publication-d7787141dea70c96b6f498994118f9a8c0938634",
+        "reviewer": "site-review-y-RYYk9G07TJC19Wld_9uc7H9KDqVS_hykHClHrXnhw",
+        "source_sha256": "9827e4d42bc575dd8e15e7b04f9a912acc9ddcbf6c111aa13b4cafb6b0c3ff5d",
+        "target_digest": "de7925ee1986ecd065bc6c31a65176229dbb4c7a55a2797ea17068982e27a5c4"
+      },
       "source": {
         "authors": [
           "Ammar Alsinai",
@@ -35,7 +59,7 @@
         "revision": "d7787141dea70c96b6f498994118f9a8c0938634",
         "sha256": "9827e4d42bc575dd8e15e7b04f9a912acc9ddcbf6c111aa13b4cafb6b0c3ff5d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "de7925ee1986ecd065bc6c31a65176229dbb4c7a55a2797ea17068982e27a5c4"
     }
   }
