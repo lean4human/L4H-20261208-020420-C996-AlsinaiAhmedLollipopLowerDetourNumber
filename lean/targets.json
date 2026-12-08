@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-020420-C996-AlsinaiAhmedLollipopLowerDetourNumber",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(L(m,n)\\) consist of the clique \\(K_m\\) and the path \\(a,p_1,\\ldots,p_n\\) of \\(n\\) edges, sharing exactly the attachment vertex \\(a\\). For vertices \\(u,v\\), the detour distance \\(D(u,v)\\) is the number of edges of a longest simple \\(u,v\\)-path, with \\(D(u,u)=0\\). A nonempty proper vertex set \\(S\\) is a detour different-distance set if \\(D(w,u)\\ne D(w,v)\\) for every \\(w\\notin S\\) and all distinct \\(u,v\\in S\\). Such a set is maximal if no detour different-distance set properly contains it. The lower number \\(\\mathrm{dd}_D\\) is the minimum size of an inclusion-maximal such set.\n\nDetermine \\(\\mathrm{dd}_D(L(m,n))\\) for all \\(m\\ge3\\) and \\(n\\ge1\\). The proposed exact value is\n\\[\n\\mathrm{dd}_D(L(m,n))=\n\\begin{cases}\n2 & m=3,\\\\\nn+1 & m\\ge4,\\ n<m-1,\\\\\nm-1 & m\\ge4,\\ n=m-1,\\\\\n3 & m\\ge4,\\ n>m-1.\n\\end{cases}\n\\]\nThus each branch asserts both the existence of a maximal set of the stated size and a lower bound on the size of every maximal set.",
+          "title": "Alsinai–Ahmed Problem 4.3 on the lower detour different-distance number of lollipop graphs",
+          "value": "The lower value describes how small an inclusion-maximal detour different-distance set can be in this family. Comparing it with the upper value yields the full parameter range in which every maximal set has the same size."
+        },
+        "zh": {
+          "statement": "棒棒糖图 \\(L(m,n)\\) 由团 \\(K_m\\) 和含 \\(n\\) 条边的路径 \\(a,p_1,\\ldots,p_n\\) 构成，二者只共用附着点 \\(a\\)。顶点 \\(u,v\\) 的迂回距离 \\(D(u,v)\\) 是连接它们的最长简单路径的边数，并令 \\(D(u,u)=0\\)。若非空真顶点子集 \\(S\\) 满足对任意 \\(w\\notin S\\) 以及 \\(S\\) 中任意不同的 \\(u,v\\) 都有 \\(D(w,u)\\ne D(w,v)\\)，则称 \\(S\\) 为迂回异距集。若没有迂回异距集真包含 \\(S\\)，则称 \\(S\\) 按包含关系极大。下迂回异距数 \\(\\mathrm{dd}_D\\) 是此类极大集的最小基数。\n\n对所有 \\(m\\ge3\\)、\\(n\\ge1\\)，求 \\(\\mathrm{dd}_D(L(m,n))\\)。形式化的精确公式为\n\\[\n\\mathrm{dd}_D(L(m,n))=\n\\begin{cases}\n2 & m=3,\\\\\nn+1 & m\\ge4,\\ n<m-1,\\\\\nm-1 & m\\ge4,\\ n=m-1,\\\\\n3 & m\\ge4,\\ n>m-1.\n\\end{cases}\n\\]\n每个分支都断言存在一个达到给定基数的极大集，且任一极大集的基数至少为该值。",
+          "title": "Alsinai–Ahmed 问题 4.3：棒棒糖图的下迂回异距数",
+          "value": "下数刻画这族图中按包含关系极大的迂回异距集最少需要多少顶点。结合上数，可以确定所有极大集等大的参数范围。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ammar Alsinai",
+          "Hanan Ahmed"
+        ],
+        "locator": "arXiv:2611.26653v1, §4, p. 13, Problem 4.3 (lower number of lollipops). See Definition 1.1 and Theorem 2.8 for the invariant and the family.",
+        "path": "README.md",
+        "prior_credit": "Alsinai and Ahmed prove the upper value n+1 in Theorem 2.8. Their Example 1.2 gives the lower value 2 for L(3,1). The linked TrureTuring theorem gives the four-branch lower formula and proves both attainment and the lower bound.",
+        "revision": "d7787141dea70c96b6f498994118f9a8c0938634",
+        "sha256": "9827e4d42bc575dd8e15e7b04f9a912acc9ddcbf6c111aa13b4cafb6b0c3ff5d"
+      },
+      "state": "preparing",
+      "target_digest": "de7925ee1986ecd065bc6c31a65176229dbb4c7a55a2797ea17068982e27a5c4"
+    }
+  }
 }
