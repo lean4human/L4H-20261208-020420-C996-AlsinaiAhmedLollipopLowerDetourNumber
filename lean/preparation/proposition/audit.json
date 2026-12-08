@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At d=2 the clique is K3; at n=1 the path has two vertices, with only one new vertex.",
+      "clause": "family",
+      "conclusion": "The resulting native graph has m+n vertices and n tail edges.",
+      "definitions": "Labels 0,…,d form the complete graph; labels d,…,d+n form the consecutive path, intersecting the clique exactly at d.",
+      "dependencies": "Mathlib Fin and SimpleGraph, with no assumed distance matrix.",
+      "hypotheses": "The clique adjacency requires unequal vertices, and the path adjacency requires consecutive labels at least d.",
+      "nonvacuity": "The index ranges are finite, the attachment and tip exist, and the graph is connected by construction.",
+      "quantifiers": "All natural d,n with 2 ≤ d and 1 ≤ n, bijective to all integer m≥3 and n≥1 via m=d+1.",
+      "scope_and_credit": "Theorem 2.8, p. 6, defines L(m,n); Problem 4.3, p. 13, asks its lower number.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The nil path gives zero on the diagonal. Clique pairs have distance d; a nonattachment clique vertex and tail index i have distance d+i; two pendant-path vertices have distance |i−j|.",
+      "clause": "native-distance",
+      "conclusion": "The supremum equals the attained longest simple-path length.",
+      "definitions": "Mathlib Walk.IsPath requires no repeated support vertex; length counts edges.",
+      "dependencies": "The upstream isGreatest_pathLengths and detourDistance_eq_formula prove the formula from native walks.",
+      "hypotheses": "Connectivity supplies a path; the finite vertex bound supplies a finite upper bound.",
+      "nonvacuity": "All endpoint pairs have a path and all lengths are at most d+n.",
+      "quantifiers": "All endpoint pairs of the native graph.",
+      "scope_and_credit": "Introduction p. 1; distances used in Theorem 2.8 and Lemma 3.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singletons are valid; the whole vertex set is excluded; no single-vertex-extension substitute for maximality occurs.",
+      "clause": "ddd-and-maximality",
+      "conclusion": "The candidate orders are precisely cardinalities of inclusion-maximal DDD sets.",
+      "definitions": "The predicate explicitly conjoins S.Nonempty, S ≠ Finset.univ and the pair-distinguishing condition.",
+      "dependencies": "Mathlib Finset and Maximal; upstream maximalOrders_iff reduces all maximal sets to the pendant path or a single clique vertex with a maximal feasible tail set.",
+      "hypotheses": "There are d≥2 nonattachment clique vertices, and any DDD set can contain at most one. No hereditary-family assumption is used.",
+      "nonvacuity": "The attachment and whole pendant path form a DDD set of order n+1, maximal under inclusion.",
+      "quantifiers": "For every nonempty proper finset S, every outside w, and every distinct x,y∈S, the detour distances differ. Maximality quantifies over every feasible superset.",
+      "scope_and_credit": "Definition 1.1, p. 1, and the explicit inclusion-maximality paragraph spanning pp. 1–2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 gives the triangle with a pendant vertex of Example 1.2; n=2 and every longer tail retain value 2.",
+      "clause": "triangle-clique",
+      "conclusion": "The least maximal order is 2 uniformly in n, including the shortest possible tail.",
+      "definitions": "m=3 corresponds exactly to d=2; the native maximal-order set is as defined above.",
+      "dependencies": "feasible_two_clique, maximal_feasible_nonempty and maximalOrders_iff in the pinned Lean theorem.",
+      "hypotheses": "Both nonattachment clique vertices cannot occur together. A clique singleton can extend to the mixed pair with tail index 1. Any tail-only singleton extends to the whole pendant path.",
+      "nonvacuity": "A Bertrand-prime singleton tail index p−2 with n+2<2p≤2(n+2) yields a maximal mixed set. Every maximal set has at least two vertices.",
+      "quantifiers": "For every positive tail edge count n≥1 with clique order m=3, hence d=2.",
+      "scope_and_credit": "The general four-branch value is credited to the pinned TrureTuring development; the L(3,1) special case is in Example 1.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 gives two; n=d−1 gives d.",
+      "clause": "short-tail",
+      "conclusion": "Both the pendant set and the maximal mixed sets have order n+1.",
+      "definitions": "The feasible mixed tail set requires positive indices at most n, midpoint closure and inclusion of k whenever d+2k is selected.",
+      "dependencies": "maximal_feasible_short and maximalOrders_iff.",
+      "hypotheses": "Every feasible tail set lies in [1,n]; this whole interval satisfies the closure conditions.",
+      "nonvacuity": "The entire interval [1,n] with one nonattachment clique vertex attains the value.",
+      "quantifiers": "For every d≥3 and every positive tail length n strictly smaller than d.",
+      "scope_and_credit": "The lower formula is established by the pinned TrureTuring theorem; the upper value n+1 is Theorem 2.8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The branch includes d=n=3; d=n=2 instead belongs to the triangle branch and also gives 2.",
+      "clause": "equal-tail",
+      "conclusion": "The least maximal order is d, below the pendant order d+1.",
+      "definitions": "The condition d+2·0=d forces index 0 if d is selected; index 0 is forbidden for a mixed set.",
+      "dependencies": "maximal_feasible_short and maximalOrders_iff.",
+      "hypotheses": "Feasible positive tail indices are contained in [1,d−1], which is feasible in full.",
+      "nonvacuity": "The interval [1,d−1] with one clique vertex is maximal and has order d.",
+      "quantifiers": "For every d≥3 and tail length n=d, the equality boundary of the two regimes.",
+      "scope_and_credit": "The lower value is established by the pinned TrureTuring theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=d+1 is included. For d=3 the lower value remains 3 even as n increases.",
+      "clause": "long-tail",
+      "conclusion": "The least maximal order is 3, attained by one clique vertex and two feasible tail vertices.",
+      "definitions": "A feasible mixed set has its tail indices closed under integral midpoints and the mixed collision condition d+2k.",
+      "dependencies": "maximal_feasible_large, feasible_prime_pair, feasible_progression and maximalOrders_iff.",
+      "hypotheses": "At least two tail indices are needed for maximal feasibility: a single index admits an opposite-parity index in {1,2}.",
+      "nonvacuity": "The prime-gap construction chooses a<b=a+p with a<d<b≤n, opposite parity across the gap, and no further extension. It yields two maximal feasible tail indices and one clique vertex.",
+      "quantifiers": "For every d≥3 and every tail length n strictly exceeding d.",
+      "scope_and_credit": "The pinned TrureTuring declaration establishes this entire parameter regime.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All four cases are mutually exhaustive; the boundary tests were independently verified.",
+      "clause": "least-order",
+      "conclusion": "Each branch gives a maximal native DDD set of exactly the value, and every such set has cardinality at least the value.",
+      "definitions": "IsLeast on natural cardinalities means membership plus a universal lower bound.",
+      "dependencies": "Standalone target imports Mathlib. The local adapter definitional-equality checks and 32 finite DFS/all-superset checks passed.",
+      "hypotheses": "The explicit bounds d≥2 and n≥1 exclude smaller cliques and zero-length tails outside Theorem 2.8.",
+      "nonvacuity": "Every allowed graph has the maximal pendant set. Each branch's attaining set follows from the full upstream theorem.",
+      "quantifiers": "All d≥2 and n≥1 satisfy exactly one of the four branches.",
+      "scope_and_credit": "Original open question by Ammar Alsinai and Hanan Ahmed (arXiv:2611.26653v1). Full later Lean solution is the TrureTuring theorem at fixed commit 4ba5dfd8a2eae1889efb6c6b05417ce6d8e3ef83.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "88cbdec192ffd0ec99c7e61027608fbd3843092346c20f6b6178e9a6d7c2e192",
+  "repository": "lean4human/L4H-20261208-020420-C996-AlsinaiAhmedLollipopLowerDetourNumber",
+  "reviewer_operation": "site-review-y-RYYk9G07TJC19Wld_9uc7H9KDqVS_hykHClHrXnhw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Read arXiv:2611.26653v1 PDF pp. 1–2, 6 and 13. The frozen manuscript faithfully scopes the lower number of lollipops, includes all source parameters and original native definitions, and gives an attained least cardinality in all cases. The author attribution and open-question registration preserve the status in v1; Theorem 2.8 establishes the upper number and Example 1.2 settles only one boundary instance. The complete later proof is independently checked at the fixed upstream commit. Both language readings, every branch, the exact frozen target, and all related catalogue candidates were reviewed.",
+  "source_digest": "9827e4d42bc575dd8e15e7b04f9a912acc9ddcbf6c111aa13b4cafb6b0c3ff5d",
+  "target_id": "proposition"
+}
